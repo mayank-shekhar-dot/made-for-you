@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Arpita 🤍</title>
+<meta name="description" content="Arpita ke liye, dil se.">
+<meta name="theme-color" content="#120c08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🤍%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120c08;--bg2:#1d140d;--brn:#3a281a;--tp:#a8906e;--tp2:#c9b38f;--cr:#f3e8d8;--rose:#c9917b;--mute:#a39078;--line:rgba(168,144,110,.3)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--cr);font:300 18px/1.7 Jost,system-ui,sans-serif;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 35%,#07040299 85%,#050301 100%)}
+.grain{position:fixed;inset:-50%;z-index:3;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;z-index:2}
+:focus-visible{outline:2px solid var(--tp2);outline-offset:4px}
+.script{font-family:'Pinyon Script',cursive;font-weight:400}
+.serif{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300}
+.ch{display:inline-block}
+/* hero */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px;position:relative}
+#hero .pre{font-size:clamp(1rem,2vw,1.4rem);color:var(--tp2);letter-spacing:.18em}
+#hero h1{font:400 clamp(5.5rem,22vw,20rem)/1 'Pinyon Script',cursive;color:var(--cr);text-shadow:0 0 30px rgba(201,179,143,.45),0 0 90px rgba(168,144,110,.35);padding:.05em .1em}
+#hero .sub{font-size:clamp(1.15rem,2.4vw,1.7rem);max-width:30ch;color:var(--tp2)}
+.cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:.7rem;letter-spacing:.35em;color:var(--mute)}
+.cue::after{content:"";display:block;width:1px;height:48px;margin:10px auto 0;background:linear-gradient(var(--tp),transparent);animation:dr 2.2s infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* sequences (pinned when JS animation is on) */
+.seq{position:relative;min-height:100vh;display:grid;place-items:center;padding:12vh 24px}
+.line{font:italic 300 clamp(1.7rem,4.6vw,3.8rem)/1.25 'Cormorant Garamond',serif;text-align:center;max-width:22ch;color:var(--cr);text-shadow:0 2px 30px #000a;margin:18px auto}
+.line em{color:var(--tp2);font-style:italic}
+.js .seq{padding:0;height:100vh;overflow:hidden}
+.js .line{position:absolute;left:50%;top:50%;translate:-50% -50%;width:90vw;margin:0;opacity:0}
+.mood{font:300 clamp(.95rem,1.4vw,1.1rem)/1.6 Jost;letter-spacing:.2em;color:var(--tp);margin-top:12px;text-align:center}
+/* gallery */
+#gallery{place-items:stretch;display:block;padding:0}
+.js #gallery{display:flex;flex-direction:column;justify-content:center;gap:4vh}
+#gallery .gt{padding:0 clamp(24px,6vw,90px)}
+#gallery h2,.h2{font:italic 300 clamp(2.4rem,6.4vw,5.6rem)/1.05 'Cormorant Garamond',serif;color:var(--cr)}
+#gallery .gt p{color:var(--tp2);margin-top:8px}
+#track{display:flex;gap:clamp(20px,3vw,44px);padding:0 clamp(24px,6vw,90px);width:max-content;align-items:center}
+.js #track{padding-block:2vh}
+#track .ph{flex:none;width:min(74vw,340px)}
+/* photo frames */
+.ph{position:relative;cursor:pointer;background:#efe3d0;padding:12px;box-shadow:0 30px 60px -20px #000c,0 0 0 1px rgba(255,255,255,.06) inset;border-radius:3px;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.ph:hover{scale:1.05;box-shadow:0 40px 80px -20px #000,0 0 50px -10px rgba(201,179,143,.5)}
+.ph .im{aspect-ratio:4/5;overflow:hidden;background:linear-gradient(160deg,#4b3624,#241810)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:16px;border:1px dashed rgba(201,179,143,.5);margin:10px;height:calc(100% - 20px);color:var(--tp2);font-size:.8rem;line-height:1.4}
+.ph .empty svg{width:46px;height:46px;fill:none;stroke:var(--tp2);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.ph figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:400 1.5rem/1.2 'Pinyon Script',cursive;color:#4a3524}
+/* collage */
+#collage{position:relative;height:330vh;overflow-x:clip;display:block;padding:0}
+#collage .cw{position:sticky;top:38vh;text-align:center;z-index:0;pointer-events:none;padding:0 20px}
+#collage .cw p{color:var(--tp2);margin-top:8px}
+#collage .ph{position:absolute;z-index:1}
+/* story */
+.para{font:italic 300 clamp(1.02rem,2.15vw,1.8rem)/1.7 'Cormorant Garamond',serif;max-width:34ch;text-align:left;text-shadow:0 2px 24px #000;padding:0 4px}
+.para.c{text-align:center;font-size:clamp(1.5rem,3.6vw,3rem);max-width:26ch}
+.wd{display:inline}
+.story{background:radial-gradient(ellipse at center,rgba(18,12,8,.62),transparent 68%)}
+.fl{display:none}
+@media(min-width:960px){.fl{display:block;position:absolute;width:210px;z-index:1;pointer-events:auto}.fl.a{left:6vw;top:14vh}.fl.b{right:6vw;bottom:12vh}.fl.c{right:7vw;top:12vh}.fl.d{left:7vw;bottom:12vh}.para{max-width:36ch}}
+/* wall */
+#wall{display:block;padding:14vh clamp(20px,5vw,80px)}
+#wall .head{text-align:center;margin-bottom:60px}
+#wall .head p{color:var(--tp2);margin-top:8px}
+.wg{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.4vw,34px);max-width:1200px;margin:0 auto}
+.wg .ph{padding:8px}.wg .ph figcaption{font-size:1.15rem;bottom:4px}
+@media(max-width:820px){.wg{grid-template-columns:repeat(2,1fr)}}
+/* finale */
+#finale{display:block;text-align:center;padding:16vh 24px 12vh;min-height:110vh}
+#finale .hb{width:clamp(110px,18vw,190px);margin:0 auto 18px;animation:hb 1.5s infinite ease-in-out;filter:drop-shadow(0 0 28px rgba(201,145,123,.6))}
+@keyframes hb{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+#finale h2{font:400 clamp(3.4rem,11vw,9.5rem)/1.05 'Pinyon Script',cursive;color:var(--cr);text-shadow:0 0 40px rgba(201,179,143,.45)}
+#finale .sm{font:italic 300 clamp(1.4rem,3vw,2.2rem) 'Cormorant Garamond',serif;color:var(--tp2);margin-top:10px}
+.ask{margin-top:48px;display:inline-block;padding:20px 44px;border-radius:99px;border:1px solid var(--tp);background:linear-gradient(110deg,rgba(168,144,110,.28),rgba(58,40,26,.7));color:var(--cr);font:italic 400 1.6rem 'Cormorant Garamond',serif;cursor:pointer;backdrop-filter:blur(8px);transition:box-shadow .3s,transform .3s}
+.ask:hover{box-shadow:0 0 60px -8px var(--tp2);transform:translateY(-4px)}
+#reply{max-width:34ch;margin:34px auto 0;font:italic 300 clamp(1.3rem,2.6vw,1.9rem)/1.5 'Cormorant Garamond',serif;color:var(--cr);min-height:3em;opacity:0;transition:opacity 1.2s}
+#reply.on{opacity:1}
+.from{margin-top:30px;color:var(--mute);font-size:.9rem;letter-spacing:.2em}
+.heart-fly{position:fixed;z-index:90;pointer-events:none;font-size:1.6rem;will-change:transform,opacity}
+/* hud */
+#chap{position:fixed;z-index:40;left:clamp(18px,3vw,44px);bottom:22px;font:400 1.5rem 'Pinyon Script',cursive;color:var(--tp2);pointer-events:none;text-shadow:0 0 16px #000}
+.rail{position:fixed;z-index:40;right:clamp(16px,3vw,40px);top:50%;height:150px;margin-top:-75px;width:1px;background:var(--line)}.rail i{display:block;height:0;background:var(--tp2);box-shadow:0 0 10px var(--tp2)}
+#mus{position:fixed;z-index:60;right:clamp(16px,3vw,40px);top:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(18,12,8,.6);color:var(--cr);font-size:1.1rem;cursor:pointer;display:none;backdrop-filter:blur(8px)}
+#load{position:fixed;inset:0;z-index:999;background:var(--bg);display:grid;place-items:center;text-align:center}
+#load b{display:block;font:400 clamp(3.4rem,12vw,7rem) 'Pinyon Script',cursive;color:var(--cr);animation:fd 2s infinite alternate}
+@keyframes fd{from{opacity:.35}to{opacity:1}}
+#load p{letter-spacing:.4em;font-size:.7rem;color:var(--mute)}
+@media(max-width:700px){.rail{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="load" role="status"><div><b>Arpita</b><p>EK MINUT, DIL SE</p></div></div>
+<script>setTimeout(function(){var l=document.getElementById("load");if(l)l.style.display="none"},6000)</script>
+<canvas id="gl" aria-hidden="true"></canvas><div class="vig"></div><div class="grain"></div>
+<div id="chap" aria-hidden="true">Arpita</div><div class="rail" aria-hidden="true"><i id="prog"></i></div>
+<button id="mus" aria-label="Music on or off">♪</button>
+
+<main>
+<section id="hero" data-ch="Arpita">
+  <p class="pre serif">ye website sirf tumhare liye hai</p>
+  <h1 id="h1" aria-label="Arpita">Arpita</h1>
+  <p class="sub serif">scroll karo… dheere dheere. Kuch kehna hai.</p>
+  <div class="cue">SCROLL</div>
+</section>
+
+<section id="sorry" class="seq" data-ch="Maafi">
+  <p class="line">Arpita… pehle ek baat.</p>
+  <p class="line">Mujhe pata hai, kai baar meri wajah se <em>tumhari aankhein bheegi hain.</em></p>
+  <p class="line">Aur har baar yahi laga ki jise sabse zyada hasana tha, <em>usi ko rula diya.</em></p>
+  <p class="line">Mera irada kabhi tumhe dukh dene ka nahi tha. Par irada hona kaafi nahi hota, <em>asar toh tumne jhela.</em></p>
+  <p class="line">Isliye dil se maafi. <em>Sirf lafzon ki nahi,</em> badalne ki koshish ki bhi.</p>
+  <p class="line">Ab main zyada sununga, zyada samjhunga, aur <em>tumhe kam rulaunga.</em></p>
+  <p class="line">Ab jo dil mein tha, <em>woh sun lo.</em></p>
+</section>
+
+<section id="gallery" class="seq" data-ch="Yaadein">
+  <div class="gt"><h2>Meri favourite yaadein</h2><p class="serif" style="font-size:1.3rem">har photo mein tum.</p></div>
+  <div id="track"></div>
+</section>
+
+<section id="s1" class="seq story" data-ch="Dil ki baat">
+  <div class="fl a" id="f1"></div><div class="fl b" id="f2"></div>
+  <p class="para" id="p1">Yrr Arpita, sach bataye toh tum mere liye bhi bohot special ho. Tumhare saath jo comfort hai na, woh kisi aur ke saath feel nahi hota hai ha uss din ha bole the nhi hai tumare sath comfortable par ab bahut jayda ho gye hain. hamko achha lagta hai jab tum apna har chhota-bada baat hamse share karti ho, hamse ladti ho, hamko daantti ho aur apna haq jatati ho. tumko kabhi ye sochne ka zarurat nahi hai ki ham tumhare saath comfortable hain ya nahi, kyunki tumhare saath toh ham khud jaisa reh pata hain.</p>
+</section>
+
+<section id="collage" data-ch="Yaadein">
+  <div class="cw"><h2 class="h2">Tumhari har photo</h2><p class="serif" style="font-size:1.3rem">mera favourite pal hai.</p></div>
+</section>
+
+<section id="s2" class="seq story" data-ch="Dil ki baat">
+  <div class="fl c" id="f3"></div><div class="fl d" id="f4"></div>
+  <p class="para" id="p2">Aur sorry-vorry ka koi zarurat nahi hai, hum dono se galtiyan hongi, kabhi naraz honge, kabhi ladenge, but ek dusre ko samajhna kabhi nahi chhodenge. Bas aise hi hamesha mere saath rehna, apna har baat hamse share karna aur hamko pareshan karte rehna. Tumhari khushi, tumhari smile aur tumhara sukoon mere liye bohot matter karta hai.</p>
+</section>
+
+<section id="s3" class="seq story" data-ch="Tum">
+  <p class="para c" id="p3">You are not just special to me, tum meri life ka bohot pyara hissa ho. Love you so much, Arpita. 🫶🏻</p>
+</section>
+
+<section id="wall" data-ch="Tum">
+  <div class="head"><h2 class="h2">Aur bhi bahut saari tum</h2><p class="serif" style="font-size:1.3rem">ek photo, ek muskaan.</p></div>
+  <div class="wg" id="wg"></div>
+</section>
+
+<section id="finale" data-ch="Tum">
+  <svg class="hb" viewBox="0 0 100 90" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3cfae"/><stop offset=".5" stop-color="#a8906e"/><stop offset="1" stop-color="#c9917b"/></linearGradient></defs><path d="M50 85C20 62 4 46 4 28 4 14 15 5 28 5c9 0 17 5 22 13C55 10 63 5 72 5c13 0 24 9 24 23 0 18-16 34-46 57z" fill="url(#hg)"/></svg>
+  <h2>Love you so much, Arpita.</h2>
+  <p class="sm">Tum meri life ka bohot pyara hissa ho.</p>
+  <button class="ask" id="ask">Maaf kar do? 🤍</button>
+  <p id="reply" role="status" aria-live="polite"></p>
+  <p class="from" id="from"></p>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* ========== EDIT HERE ========== */
+const CFG={
+ from:"",   // optional sign-off shown at the very end, e.g. "— Mayank"
+ music:"",  // optional: URL of a song (mp3). Leave empty to hide the music button.
+ /* Arpita's photos, in order. Paste a file name or URL inside the quotes, e.g. "photos/1.jpg".
+    1-6 = horizontal gallery | 7-14 = floating collage | 15-26 = photo wall | 27-30 = side photos in the text.
+    Empty "" = a frame with a placeholder. You can also click any frame to try a photo from your phone/PC. */
+ photos:[
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104215.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104230.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104424.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104432.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104438.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104443.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104450.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104456.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104513.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104507.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104501.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104518.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104523.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104527.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104533.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104539.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104544.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104549.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104559.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104605.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104610.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104616.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104622.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104627.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104633.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104638.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104644.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104652.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104705.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104710.png"],
+
+};
+/* =============================== */
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const G=window.gsap&&window.ScrollTrigger;
+const JS=!!G&&!RM;if(JS)document.documentElement.classList.add('js');
+const ICON='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.4-7 10-7 10z"/></svg>';
+const frame=(i,style='',cls='')=>{const s=CFG.photos[i]||'';
+ return`<figure class="ph ${cls}" style="${style}" tabindex="0" role="button" aria-label="Arpita ki photo ${i+1} (click to change)"><div class="im">${s?`<img loading="lazy" src="${s}" alt="Arpita">`:`<div class="empty">${ICON}<span>Arpita ki photo yahan lagao</span></div>`}</div><input type="file" accept="image/*" hidden></figure>`};
+$('#track').innerHTML=[0,1,2,3,4,5].map(i=>frame(i,`transform:rotate(${[-3,2,-2,3,-3,2][i]}deg)`)).join('');
+const COL=[[5,3,26,-5],[58,7,24,4],[28,24,22,3],[66,33,26,-4],[8,47,24,5],[36,62,27,-3],[64,74,22,6],[14,86,22,-6]];
+$('#collage').insertAdjacentHTML('beforeend',COL.map((c,i)=>frame(6+i,`left:${c[0]}%;top:${c[1]}%;width:max(${c[2]}vw,150px);transform:rotate(${c[3]}deg)`,'cl')).join(''));
+$('#wg').innerHTML=Array.from({length:12},(_,i)=>frame(14+i,`transform:rotate(${[-2,2,-1,3,2,-3,1,-2,3,-1,2,-2][i]}deg)`)).join('');
+[['#f1',26,'-4deg'],['#f2',27,'3deg'],['#f3',28,'4deg'],['#f4',29,'-3deg']].forEach(a=>{$(a[0]).innerHTML=frame(a[1],`transform:rotate(${a[2]})`)});
+$('#from').textContent=CFG.from;
+/* click a frame to preview a photo from the device */
+document.addEventListener('click',e=>{const f=e.target.closest('.ph');if(f&&!e.target.matches('input'))f.querySelector('input').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('ph'))e.target.querySelector('input').click()});
+document.addEventListener('change',e=>{if(!e.target.matches('.ph input'))return;const fl=e.target.files[0];if(!fl)return;const u=URL.createObjectURL(fl);e.target.closest('.ph').querySelector('.im').innerHTML=`<img src="${u}" alt="Arpita">`});
+/* split words / chars */
+document.querySelectorAll('.para').forEach(p=>{p.innerHTML=p.textContent.trim().split(/\s+/).map(w=>`<span class="wd">${w}</span>`).join(' ')});
+(()=>{const h=$('#h1'),t=h.textContent;h.textContent='';[...t].forEach(c=>{const s=document.createElement('span');s.className='ch';s.setAttribute('aria-hidden','true');s.textContent=c;h.appendChild(s)})})();
+/* music */
+if(CFG.music){const a=new Audio(CFG.music);a.loop=true;const b=$('#mus');b.style.display='block';b.onclick=()=>{if(a.paused){a.play();b.textContent='♪'}else{a.pause();b.textContent='✕'}};}
+/* reply + hearts */
+let burst=0;
+$('#ask').onclick=()=>{burst=1;const r=$('#reply');r.textContent='Shukriya, Arpita. Main koshish karunga ki ab sirf tumhari muskaan ki wajah banu. 🤍';r.classList.add('on');
+ for(let i=0;i<36;i++){const h=document.createElement('span');h.className='heart-fly';h.textContent=['🤍','🤎','🫶🏻','✨'][i%4];h.style.left=(10+Math.random()*80)+'vw';h.style.top='85vh';document.body.appendChild(h);
+  const d=2+Math.random()*2,x=(Math.random()-.5)*160;
+  if(G)gsap.to(h,{y:-(300+Math.random()*500),x,opacity:0,rotation:(Math.random()-.5)*120,duration:d,ease:'power1.out',onComplete:()=>h.remove()});else setTimeout(()=>h.remove(),500)}};
+
+/* ========== 3D WORLD: particle heart + drifting petals ========== */
+var st2={p:0,sp:0};
+try{
+if(!window.THREE)throw new Error('Three.js did not load (check internet / CDN access)');
+const R=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));
+const S=new THREE.Scene();S.background=new THREE.Color(0x120c08);S.fog=new THREE.FogExp2(0x120c08,.022);
+const C=new THREE.PerspectiveCamera(55,1,.1,300);S.add(C);
+S.add(new THREE.HemisphereLight(0xe8d6b8,0x1a0f08,.8));
+const kl=new THREE.PointLight(0xffd9a8,2.4,60);kl.position.set(6,8,10);S.add(kl);
+const rl=new THREE.PointLight(0xc9917b,2,60);rl.position.set(-8,-4,8);S.add(rl);
+const glow=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.3,'rgba(255,255,255,.5)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+/* heart */
+const heart=new THREE.Group();S.add(heart);
+const hp=t=>[16*Math.pow(Math.sin(t),3),13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)];
+const N=3400,pos=new Float32Array(N*3),col=new Float32Array(N*3),pal=[new THREE.Color(0xa8906e),new THREE.Color(0xf3e8d8),new THREE.Color(0xc9917b),new THREE.Color(0xd8c3a0)];
+for(let i=0;i<N;i++){const t=Math.random()*6.2832,r=Math.pow(Math.random(),.32),[x,y]=hp(t);pos[i*3]=x*r*.3;pos[i*3+1]=(y+2)*r*.3;pos[i*3+2]=(Math.random()-.5)*3.4*(1.1-r*.5);const c=pal[Math.floor(Math.random()*4)];col.set([c.r,c.g,c.b],i*3)}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));pg.setAttribute('color',new THREE.BufferAttribute(col,3));
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.16,map:glow,vertexColors:true,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending}));heart.add(pts);
+const ol=[];for(let i=0;i<=200;i++){const [x,y]=hp(i/200*6.2832);ol.push(new THREE.Vector3(x*.3,(y+2)*.3,0))}
+heart.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(ol),new THREE.LineBasicMaterial({color:0xd8c3a0,transparent:true,opacity:.7,blending:THREE.AdditiveBlending})));
+const hl=new THREE.Sprite(new THREE.SpriteMaterial({map:glow,color:0xc9917b,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.35}));hl.scale.set(24,24,1);hl.position.z=-1;heart.add(hl);
+/* petals */
+const PN=260,pet=new THREE.InstancedMesh(new THREE.SphereGeometry(.26,10,8),new THREE.MeshStandardMaterial({roughness:.55,metalness:.05,emissive:0x2a1a0e}),PN),od=new THREE.Object3D(),P=[],pc=[0xa8906e,0xd8c3a0,0xf3e8d8,0xc9917b,0x8a6b4a];
+for(let i=0;i<PN;i++){P.push({x:(Math.random()-.5)*46,y:(Math.random()-.5)*34,z:(Math.random()-.5)*34-4,vy:.25+Math.random()*.6,ph:Math.random()*6.28,rx:Math.random()*6,ry:Math.random()*6,vr:(Math.random()-.5)*1.4,s:.5+Math.random()*1.1});pet.setColorAt(i,new THREE.Color(pc[i%5]))}
+S.add(pet);
+/* dust */
+const dn=500,da=new Float32Array(dn*3);for(let i=0;i<dn;i++){da[i*3]=(Math.random()-.5)*70;da[i*3+1]=(Math.random()-.5)*40;da[i*3+2]=(Math.random()-.5)*60}
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(da,3));
+const dust=new THREE.Points(dg,new THREE.PointsMaterial({size:.4,map:glow,color:0xd8c3a0,transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending}));S.add(dust);
+const m={x:0,y:0,tx:0,ty:0},lk=new THREE.Vector3(),cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a)));
+addEventListener('pointermove',e=>{m.tx=e.clientX/innerWidth*2-1;m.ty=e.clientY/innerHeight*2-1});
+function size(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+const clk=new THREE.Clock();let last=0;
+window.tick=function(){const t=clk.getElapsedTime(),dt=Math.min(.05,t-last);last=t;
+ st2.sp+=(st2.p-st2.sp)*.05;m.x+=(m.tx-m.x)*.05;m.y+=(m.ty-m.y)*.05;burst*=.985;
+ const p=Math.min(Math.max(st2.sp,0),.999),asp=innerWidth/innerHeight,fin=cl(p,.9,.97);
+ const beat=Math.pow(Math.max(0,Math.sin(t*3.2)),8)*.08+Math.pow(Math.max(0,Math.sin(t*3.2-.7)),8)*.05;
+ heart.position.x=Math.sin(p*11)*(asp>1?6.5:2.4)*(1-fin);heart.position.y=Math.sin(p*7+1)*1.2*(1-fin);
+ heart.rotation.y=Math.sin(t*.25)*.5+p*7;heart.rotation.z=Math.sin(t*.3)*.04;
+ heart.scale.setScalar((1+beat+burst*.25)*(1+fin*.45)*(asp<1?.8:1));
+ pts.material.opacity=.7+beat*2;hl.material.opacity=.3+beat*1.5+burst*.3;
+ C.position.set(Math.sin(p*7)*3.2+m.x*1.6,1+Math.sin(p*4.3)*2-m.y*.8,15-5*Math.sin(p*Math.PI)-fin*2);
+ lk.set(heart.position.x*.5,heart.position.y*.4,0);C.lookAt(lk);
+ const v=st2.p-st2.sp;C.rotateZ(Math.max(-.1,Math.min(.1,v*7)));
+ for(let i=0;i<PN;i++){const q=P[i];q.y-=q.vy*dt*(1+burst*4);q.x+=Math.sin(t*.5+q.ph)*.012;if(q.y<-18){q.y=18;q.x=(Math.random()-.5)*46}
+  q.rx+=q.vr*dt;q.ry+=q.vr*dt*.7;od.position.set(q.x,q.y,q.z);od.rotation.set(q.rx,q.ry,q.ph);od.scale.set(q.s,q.s*.16,q.s*.62);od.updateMatrix();pet.setMatrixAt(i,od.matrix)}
+ pet.instanceMatrix.needsUpdate=true;
+ dust.rotation.y=t*.01;dust.position.y=Math.sin(t*.3)*1.2;
+ R.render(S,C);if(!RM)requestAnimationFrame(window.tick)};
+tick();
+if(RM)addEventListener('scroll',()=>{st2.sp=st2.p=scrollY/Math.max(1,document.body.scrollHeight-innerHeight);window.tick()},{passive:true});
+}catch(e){console.error('3D scene disabled:',e)}
+
+/* ========== SCROLL STORY ========== */
+if(JS){
+ gsap.registerPlugin(ScrollTrigger);
+ const lenis=window.Lenis?new Lenis({lerp:.07,wheelMultiplier:.85}):null;
+ if(lenis){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+ ScrollTrigger.create({start:0,end:'max',onUpdate:s=>st2.p=s.progress});
+ /* hero */
+ gsap.to('#hero > *',{yPercent:-18,opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom 20%',scrub:true}});
+ /* 1. apology lines, one at a time */
+ {const ls=gsap.utils.toArray('#sorry .line'),tl=gsap.timeline({scrollTrigger:{trigger:'#sorry',start:'top top',end:'+=520%',pin:true,scrub:.7}});
+  ls.forEach((l,i)=>{tl.fromTo(l,{opacity:0,y:50,filter:'blur(14px)'},{opacity:1,y:0,filter:'blur(0px)',duration:1,ease:'power2.out'},i*1.7);
+   if(i<ls.length-1)tl.to(l,{opacity:0,y:-50,filter:'blur(14px)',duration:.8,ease:'power2.in'},i*1.7+1.3)});
+  tl.to({},{duration:.6})}
+ /* 2. gallery: pinned horizontal scroll, each photo straightens as it arrives */
+ {const tr=$('#track'),d=()=>Math.max(300,tr.scrollWidth-innerWidth+80);
+  gsap.to(tr,{x:()=>-d(),ease:'none',scrollTrigger:{trigger:'#gallery',start:'top top',end:()=>'+='+d()*1.7,pin:true,scrub:.9,invalidateOnRefresh:true}});
+  gsap.from('#gallery .gt',{y:60,opacity:0,scrollTrigger:{trigger:'#gallery',start:'top 70%',end:'top 20%',scrub:true}})}
+ /* 3. story: words light up as you scroll */
+ const story=(sec,pid,len,photos)=>{const ws=gsap.utils.toArray(pid+' .wd'),n=ws.length;gsap.set(ws,{opacity:.13});
+  const tl=gsap.timeline({scrollTrigger:{trigger:sec,start:'top top',end:'+='+len,pin:true,scrub:.8}});
+  tl.fromTo(pid,{opacity:0,y:60},{opacity:1,y:0,duration:.6,ease:'power2.out'});
+  tl.to(ws,{opacity:1,ease:'none',stagger:{each:2.6/n},duration:.5},.5);
+  if(photos)photos.forEach((f,i)=>tl.fromTo(f,{opacity:0,y:120,rotation:i?8:-8},{opacity:1,y:0,rotation:i?3:-4,duration:1,ease:'power2.out'},.4+i*.9));
+  tl.to({},{duration:.7});};
+ story('#s1','#p1','560%',['#f1','#f2']);
+ story('#s2','#p2','400%',['#f3','#f4']);
+ {const ws=gsap.utils.toArray('#p3 .wd');gsap.set(ws,{opacity:.13});
+  const tl=gsap.timeline({scrollTrigger:{trigger:'#s3',start:'top top',end:'+=300%',pin:true,scrub:.8}});
+  tl.fromTo('#p3',{opacity:0,scale:.92},{opacity:1,scale:1,duration:.6},0).to(ws,{opacity:1,ease:'none',stagger:{each:2/ws.length},duration:.5},.4).to({},{duration:.8})}
+ /* 4. floating collage: every polaroid drifts at its own speed */
+ gsap.utils.toArray('#collage .cl').forEach((f,i)=>{
+  gsap.from(f,{opacity:0,scale:.7,rotation:(i%2?1:-1)*14,scrollTrigger:{trigger:f,start:'top 96%',end:'top 62%',scrub:true}});
+  gsap.to(f,{y:()=>-innerHeight*([.35,.15,.3,.1,.28,.14,.36,.2][i]),ease:'none',scrollTrigger:{trigger:'#collage',start:'top bottom',end:'bottom top',scrub:true}})});
+ gsap.fromTo('#collage .cw',{opacity:0},{opacity:1,scrollTrigger:{trigger:'#collage',start:'top 50%',end:'top 10%',scrub:true}});
+ /* 5. photo wall */
+ gsap.utils.toArray('#wg .ph').forEach((f,i)=>gsap.from(f,{y:140,opacity:0,scale:.82,rotation:(i%2?-1:1)*9,scrollTrigger:{trigger:f,start:'top 98%',end:'top 66%',scrub:true}}));
+ gsap.from('#wall .head',{y:60,opacity:0,scrollTrigger:{trigger:'#wall',start:'top 80%',end:'top 40%',scrub:true}});
+ /* 6. finale */
+ gsap.from('#finale > *',{y:70,opacity:0,stagger:.12,scrollTrigger:{trigger:'#finale',start:'top 65%',end:'top 10%',scrub:true}});
+ /* chapter label */
+ document.querySelectorAll('main > section').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 55%',end:'bottom 55%',onToggle:x=>{if(x.isActive)$('#chap').textContent=s.dataset.ch||''}}));
+ /* intro */
+ addEventListener('load',()=>{ScrollTrigger.refresh();gsap.from('#h1 .ch',{yPercent:70,opacity:0,filter:'blur(14px)',stagger:.12,duration:1.6,delay:1,ease:'power3.out'});gsap.from('#hero .pre,#hero .sub',{opacity:0,y:30,stagger:.4,duration:1.4,delay:1.6})});
+}
+addEventListener('scroll',()=>{const p=scrollY/Math.max(1,document.body.scrollHeight-innerHeight);$('#prog').style.height=p*100+'%'},{passive:true});
+addEventListener('load',()=>{setTimeout(()=>{const l=$('#load');if(!l)return;l.style.transition='opacity 1s';l.style.opacity=0;setTimeout(()=>l.style.display='none',1000)},900)});
+</script>
+</body>
+</html>

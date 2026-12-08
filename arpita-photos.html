@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🤍</title>
+<meta name="theme-color" content="#120c08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🤍%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#120c08;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;animation:in 2.4s ease both}
+@keyframes in{from{opacity:0}to{opacity:1}}
+#sc{height:1600vh}
+.vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 40%,#07040299 85%,#050301 100%)}
+.grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.rail{position:fixed;z-index:3;right:clamp(14px,2.4vw,34px);top:50%;height:150px;margin-top:-75px;width:1px;background:rgba(168,144,110,.3)}
+.rail i{display:block;height:0;background:#c9b38f;box-shadow:0 0 10px #c9b38f}
+@media(max-width:700px){.rail{display:none}}
+#mus{position:fixed;z-index:5;right:clamp(14px,2.4vw,34px);top:clamp(14px,2.4vw,28px);width:46px;height:46px;border-radius:50%;border:1px solid rgba(168,144,110,.5);background:rgba(18,12,8,.6);backdrop-filter:blur(8px);cursor:pointer;display:grid;place-items:center;transition:box-shadow .3s}
+#mus:hover{box-shadow:0 0 30px -6px #c9b38f}
+#mus svg{width:20px;height:20px;fill:none;stroke:#e3cfae;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#mus .off{display:none}#mus.mute .on{display:none}#mus.mute .off{display:block}
+#mus.wait{animation:pl 1.8s infinite}@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(201,179,143,.5)}50%{box-shadow:0 0 0 12px rgba(201,179,143,0)}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas><div class="vig"></div><div class="grain"></div><div class="rail" aria-hidden="true"><i id="prog"></i></div>
+<button id="mus" class="wait" aria-label="Music"><svg class="on" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path d="M3 3l18 18"/></svg></button>
+<div id="sc"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ===== PHOTO LIST: edit/add URLs here ===== */
+const PHOTOS=[
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104215.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104230.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104424.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104432.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104438.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104443.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104450.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104456.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104513.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104507.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104501.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104518.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104523.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104527.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104533.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104539.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104544.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104549.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104559.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104605.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104610.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104616.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104622.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104627.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104633.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104638.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104644.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104652.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104705.png",
+  "https://mayank-shekhar-dot.github.io/made-for-you/Screenshot_20261206-104710.png"
+];
+/* ========================================= */
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NP=PHOTOS.length;
+try{
+if(!window.THREE)throw new Error('Three.js did not load (check internet / CDN access)');
+const R=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene();S.background=new THREE.Color(0x120c08);S.fog=new THREE.FogExp2(0x120c08,.0125);
+const C=new THREE.PerspectiveCamera(55,1,.1,500);S.add(C);
+const glow=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#fff');g.addColorStop(.3,'rgba(255,255,255,.5)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+/* ---- photo planes ---- */
+const H=4.4,STEP=9,loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');
+const aniso=R.capabilities.getMaxAnisotropy(),unit=new THREE.PlaneGeometry(1,1);
+const frameMat=new THREE.MeshBasicMaterial({color:0xefe3d0,side:THREE.DoubleSide});
+const hp=t=>[16*Math.pow(Math.sin(t),3),13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)];
+const items=[],ZEND=-(NP-1)*STEP,HZ=ZEND-30;
+PHOTOS.forEach((url,i)=>{
+ const g=new THREE.Group(),fr=new THREE.Mesh(unit,frameMat),ph=new THREE.Mesh(unit,new THREE.MeshBasicMaterial({color:0x3a281a,side:THREE.DoubleSide}));
+ fr.position.z=-.01;g.add(fr,ph);S.add(g);
+ const it={g,fr,ph,asp:.55,i};
+ const setSize=()=>{ph.scale.set(it.asp*H,H,1);fr.scale.set(it.asp*H+.28,H+.28,1)};setSize();
+ loader.load(url,tex=>{tex.encoding=THREE.sRGBEncoding;tex.anisotropy=aniso;ph.material.map=tex;ph.material.color.set(0xffffff);ph.material.needsUpdate=true;it.asp=Math.min(1.1,Math.max(.4,tex.image.width/tex.image.height));setSize()},undefined,()=>{});
+ /* helix position (a tunnel you fly through) */
+ const a=i*.95+.4,z=-i*STEP;
+ it.hx=Math.cos(a)*6.6;it.hy=Math.sin(a)*3.9;it.hz=z;
+ const tmp=new THREE.Object3D();tmp.position.set(it.hx,it.hy,it.hz);tmp.lookAt(it.hx*.3,it.hy*.3,it.hz+16);it.hq=tmp.quaternion.clone();
+ /* heart position (final scene) */
+ const outer=i<20,n=outer?20:NP-20,k=outer?i:i-20,[x,y]=hp((outer?k/n:k/n+.5/n)*6.2832+3.1416),sc=outer?.56:.3;
+ it.tx=x*sc;it.ty=(y+2.5)*sc;it.tz=HZ+(outer?0:2.5);
+ it.o=Math.random()*6.28;it.d=.35+i*.045;
+ items.push(it)});
+/* ---- falling petals + dust, attached to the camera ---- */
+const PN=220,pet=new THREE.InstancedMesh(new THREE.SphereGeometry(.2,10,8),new THREE.MeshBasicMaterial({}),PN),od=new THREE.Object3D(),P=[],pc=[0xa8906e,0xd8c3a0,0xf3e8d8,0xc9917b,0x8a6b4a];
+for(let i=0;i<PN;i++){P.push({x:(Math.random()-.5)*34,y:(Math.random()-.5)*22,z:-2-Math.random()*38,vy:.25+Math.random()*.6,ph:Math.random()*6.28,rx:Math.random()*6,vr:(Math.random()-.5)*1.4,s:.5+Math.random()});pet.setColorAt(i,new THREE.Color(pc[i%5]))}
+C.add(pet);
+const dn=400,da=new Float32Array(dn*3);for(let i=0;i<dn;i++){da[i*3]=(Math.random()-.5)*50;da[i*3+1]=(Math.random()-.5)*30;da[i*3+2]=-Math.random()*60}
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(da,3));
+C.add(new THREE.Points(dg,new THREE.PointsMaterial({size:.35,map:glow,color:0xd8c3a0,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending})));
+/* ---- loop ---- */
+const m={x:0,y:0,tx:0,ty:0},look=new THREE.Vector3(),qI=new THREE.Quaternion(),ez=x=>x*x*(3-2*x),cl=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a)));
+let sp=0,pp=0,last=0;
+addEventListener('pointermove',e=>{m.tx=e.clientX/innerWidth*2-1;m.ty=e.clientY/innerHeight*2-1});
+function size(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+const clk=new THREE.Clock();
+function tick(){const t=clk.getElapsedTime(),dt=Math.min(.05,t-last);last=t;
+ const tp=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
+ sp+=(tp-sp)*.05;m.x+=(m.tx-m.x)*.05;m.y+=(m.ty-m.y)*.05;
+ const p=Math.min(Math.max(sp,0),.999),fly=cl(p,0,.8),k=ez(cl(p,.8,.95)),asp=innerWidth/innerHeight,hs=Math.min(1,asp*1.15);
+ /* camera flies down the tunnel, then rests in front of the heart */
+ const cz=14+(ZEND-8-14)*fly;
+ C.position.set(Math.sin(p*14)*1.3*(1-k)+m.x*1.4,Math.cos(p*10)*.8*(1-k)-m.y*.7,cz);
+ look.set(C.position.x*.3,C.position.y*.3,cz-30);C.lookAt(look);
+ const v=tp-sp;C.rotateZ(Math.sin(p*9)*.1*(1-k)+Math.max(-.12,Math.min(.12,v*8)));
+ const f=55+Math.min(16,Math.abs(v)*600);if(Math.abs(C.fov-f)>.05){C.fov+=(f-C.fov)*.1;C.updateProjectionMatrix()}
+ const hr=Math.sin(t*.35)*.35*k;
+ items.forEach(it=>{const g=it.g,tt=Math.max(0,t-.3-it.i*.07),show=ez(Math.min(1,tt/1.4));
+  const fl=Math.sin(t*.8+it.o)*.2*(1-k);
+  const hxp=it.tx*hs,hyp=it.ty*hs,dz=it.tz-HZ,cr=Math.cos(hr),sr=Math.sin(hr),tx=hxp*cr,tz=HZ+dz-hxp*sr;
+  g.position.set(it.hx+(tx-it.hx)*k,it.hy+fl+(hyp-it.hy-fl)*k,it.hz+(tz-it.hz)*k);
+  g.quaternion.slerpQuaternions(it.hq,qI,k);if(k>0)g.rotateY(hr*.6);
+  g.scale.setScalar(show*(1+(Math.max(.6,hs)-1)*k)*(1+Math.sin(t*3+it.o)*.012*k))});
+ for(let i=0;i<PN;i++){const q=P[i];q.y-=q.vy*dt;q.x+=Math.sin(t*.5+q.ph)*.01;if(q.y<-12)q.y=12;q.rx+=q.vr*dt;od.position.set(q.x,q.y,q.z);od.rotation.set(q.rx,q.rx*.7,q.ph);od.scale.set(q.s,q.s*.16,q.s*.62);od.updateMatrix();pet.setMatrixAt(i,od.matrix)}
+ pet.instanceMatrix.needsUpdate=true;
+ $('#prog').style.height=p*100+'%';
+ R.render(S,C);if(!RM)requestAnimationFrame(tick)}
+tick();
+if(RM)addEventListener('scroll',tick,{passive:true});
+}catch(e){console.error('3D scene disabled:',e)}
+
+/* ===== BACKGROUND MUSIC =====
+   By default a soft, original piano-and-pad tune is played by the browser itself (no file needed).
+   To use your own song instead, upload an mp3 next to the photos and put its URL here, e.g. "https://mayank-shekhar-dot.github.io/made-for-you/song.mp3" */
+const MUSIC_URL="";
+(()=>{const btn=document.getElementById('mus');let started=false,muted=false,AC,master,el,timer;
+ const CH=[[[110,164.81,220,261.63,329.63],[0,2,3,2,4,3,2,1]],[[87.31,130.81,174.61,220,261.63],[0,2,3,4,3,2,3,1]],[[130.81,196,261.63,329.63,392],[0,1,2,3,2,4,3,2]],[[98,146.83,196,246.94,293.66],[0,2,3,2,4,3,1,2]]];
+ function setup(){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0;
+  const wet=AC.createGain();wet.gain.value=.55;const cv=AC.createConvolver(),len=AC.sampleRate*3.2,buf=AC.createBuffer(2,len,AC.sampleRate);
+  for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+  cv.buffer=buf;master.connect(AC.destination);master.connect(cv);cv.connect(wet);wet.connect(AC.destination)}
+ function pad(freqs,t0,dur){freqs.forEach((f,i)=>{[-4,4].forEach(dt=>{const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter();o.type='triangle';o.frequency.value=f;o.detune.value=dt;lp.type='lowpass';lp.frequency.value=950;
+   g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.045,t0+1.6);g.gain.linearRampToValueAtTime(.045,t0+dur-1.2);g.gain.linearRampToValueAtTime(0,t0+dur+1.8);
+   o.connect(lp);lp.connect(g);g.connect(master);o.start(t0);o.stop(t0+dur+2)})})}
+ function pluck(f,t0){const o=AC.createOscillator(),o2=AC.createOscillator(),g=AC.createGain();o.type='sine';o2.type='triangle';o.frequency.value=f;o2.frequency.value=f*2;
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.11,t0+.012);g.gain.exponentialRampToValueAtTime(.0008,t0+2.4);
+  const g2=AC.createGain();g2.gain.value=.25;o.connect(g);o2.connect(g2);g2.connect(g);g.connect(master);o.start(t0);o2.start(t0);o.stop(t0+2.6);o2.stop(t0+2.6)}
+ let step=0,next=0;const BEAT=.7,PER=8;
+ function sched(){while(next<AC.currentTime+1.2){const ci=Math.floor(step/PER)%4,pos=step%PER,[tones,pat]=CH[ci];
+   if(pos===0)pad(tones,next,PER*BEAT);
+   if(pos%1===0)pluck(tones[pat[pos]]*(pat[pos]>1?2:1)*(pos%4===3?2:1),next);
+   if(pos===0)pluck(tones[0]*2,next);
+   step++;next+=BEAT}}
+ function start(){if(started)return;started=true;btn.classList.remove('wait');
+  if(MUSIC_URL){el=new Audio(MUSIC_URL);el.loop=true;el.volume=.6;el.play().catch(()=>{});return}
+  setup();AC.resume();next=AC.currentTime+.2;sched();timer=setInterval(sched,300);master.gain.linearRampToValueAtTime(.55,AC.currentTime+4)}
+ function setMute(m){muted=m;btn.classList.toggle('mute',m);if(el)el.muted=m;else if(master)master.gain.cancelScheduledValues(AC.currentTime),master.gain.linearRampToValueAtTime(m?0:.55,AC.currentTime+.6)}
+ btn.addEventListener('click',()=>{if(!started){start();return}setMute(!muted)});
+ const first=e=>{if(e.target.closest&&e.target.closest('#mus'))return;start();['pointerdown','keydown','touchend'].forEach(n=>removeEventListener(n,first))};
+ ['pointerdown','keydown','touchend'].forEach(n=>addEventListener(n,first));
+ document.addEventListener('visibilitychange',()=>{if(AC&&started){document.hidden?AC.suspend():AC.resume()}if(el){document.hidden?el.pause():el.play().catch(()=>{})}});
+})();
+</script>
+</body>
+</html>
